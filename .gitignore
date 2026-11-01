@@ -1,0 +1,29 @@
+# Compilation & Build (Gradle / Maven)
+.gradle/
+build/
+bin/
+out/
+target/
+
+# Configuration IDE (IntelliJ IDEA, Android Studio, Eclipse)
+.idea/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+
+# Fichiers de configuration utilisateur & Securite
+local.properties
+.env
+*.keystore
+*.jks
+
+# Systemes d'exploitation
+.DS_Store
+Thumbs.db
+
+# Logs & Rapport de tests
+*.log
+build/reports/

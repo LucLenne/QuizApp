@@ -19,6 +19,8 @@ import androidx.compose.ui.unit.sp
 
 class Calculator
 {
+    val parsing = Parsing()
+
     var calcul by mutableStateOf("")
         private set
 
@@ -69,7 +71,11 @@ class Calculator
         calcul = calcul.dropLast(1)
     }
 
-
+    fun ResolveCalcul()
+    {
+        val result = parsing.ResolveExpression(calcul)
+        if (result.last() == '0') calcul =  result.removeRange(result.length-2,result.length) else calcul = result
+    }
 
     @Composable
     fun CalculatorInterface()
@@ -141,7 +147,7 @@ class Calculator
                 CalculButton(onClick = { AddQuote() },modifierButton.weight(1f),"()")
                 CalculButton(onClick = { AddChar("0") },modifierButton.weight(1f),"0")
                 CalculButton(onClick = { AddPoint() },modifierButton.weight(1f),".")
-                CalculButton(onClick = { print("=") },modifierButton.weight(1f),"=")
+                CalculButton(onClick = { ResolveCalcul() },modifierButton.weight(1f),"=")
 
             }
         }

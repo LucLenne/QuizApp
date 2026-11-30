@@ -1,50 +1,55 @@
 package com.calculator
 
 import android.os.Bundle
-import android.service.autofill.OnClickAction
-import android.widget.GridLayout
-import android.widget.GridView
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.calculator.ViewModel.QuizViewModel
 import com.calculator.ui.theme.CalculatorTheme
+import com.quizgame.View.AnswerLayout
+import com.quizgame.View.QuestionsLayout
+import com.quizgame.View.ScoreLayout
+
 class MainActivity : ComponentActivity()
 {
-    val text = ""
     override fun onCreate(savedInstanceState: Bundle?)
     {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val viewModel = ViewModelProvider(this)[QuizViewModel::class.java]
         setContent {
-            val calculator = Calculator()
-            calculator.CalculatorInterface()
+            CalculatorTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    Box(modifier = Modifier.padding(innerPadding).padding(16.dp)) {
+                        val step by viewModel.Step.collectAsStateWithLifecycle()
+                        when (step) {
+                            0 -> QuestionsLayout(viewModel)
+                            1 -> AnswerLayout(viewModel)
+                            2 -> ScoreLayout(viewModel)
+                        }
+                    }
+                }
+            }
         }
     }
 }
 
-
-
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
-
+fun GamePreview()
+{
+    CalculatorTheme {
+        QuestionsLayout(QuizViewModel())
+    }
 }
